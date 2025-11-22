@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('../partials/head.ejs') %>
+<body class="bg-light">
+  <%- include('../partials/nav.ejs') %>
+
+  <main class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1 class="h3 mb-0">Edit Profile</h1>
+
+      <!-- Delete account button -->
+      <form class="userdelete" data-doc="<%= session.currentUser._id %>">
+        <button class="btn btn-sm btn-outline-danger">Delete Account</button>
+      </form>
+    </div>
+
+    <!-- Update form -->
+    <form
+      action="/users/<%= session.currentUser._id %>/edit"
+      method="POST"
+      class="card card-body"
+    >
+      <!-- Username -->
+      <div class="mb-3">
+        <label for="username" class="form-label">Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          class="form-control"
+          value="<%= session.currentUser.username %>"
+          required
+        >
+      </div>
+
+      <!-- Bio -->
+      <div class="mb-3">
+        <label for="bio" class="form-label">Bio</label>
+        <textarea
+          id="bio"
+          name="bio"
+          class="form-control"
+          rows="3"
+        ><%= session.currentUser.bio || '' %></textarea>
+      </div>
+
+      <!-- Optional: Password -->
+      <div class="mb-3">
+        <label for="password" class="form-label">New Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          class="form-control"
+          placeholder="Leave blank to keep current password"
+        >
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn btn-primary">Save Changes</button>
+      <a href="/users/<%= session.currentUser._id %>" class="btn btn-link ms-2">Cancel</a>
+    </form>
+
+  </main>
+
+  <%- include('../partials/footer.ejs') %>
+
+    <script>
+    const trashcan = document.querySelector('form.userdelete');
+
+    trashcan.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!confirm('Are you sure you want to delete your account? This action cannot be undone.')) return;
+
+        const endpoint = `/users/${trashcan.dataset.doc}`;
+
+        fetch(endpoint, {
+            method: 'DELETE'
+        })
+            .then((response) => response.json())
+            .then((data) => window.location.href = data.redirect)
+            .catch((err) => {console.log(err)});
+    });
+    </script>
+</body>
+</html>

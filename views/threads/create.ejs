@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('../partials/head.ejs') %>
+<body class="bg-light">
+
+  <%- include('../partials/nav.ejs') %>
+
+  <main class="container">
+    <h1 class="h3 mb-4">Create New Thread</h1>
+
+    <form action="/threads" method="POST" class="card card-body">
+
+      <!-- Title -->
+      <div class="mb-3">
+        <label for="title" class="form-label">Thread Title</label>
+        <input
+          type="text"
+          id="title"
+          name="title"
+          class="form-control"
+          placeholder="Enter a title"
+          required
+        >
+      </div>
+
+      <!-- Description -->
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea
+          id="description"
+          name="description"
+          class="form-control"
+          rows="3"
+          placeholder="Briefly describe what this thread is about"
+        ></textarea>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn btn-primary">
+        Create Thread
+      </button>
+
+      <a href="/threads" class="btn btn-link ms-2">Cancel</a>
+    </form>
+  </main>
+
+  <%- include('../partials/footer.ejs') %>
+
+</body>
+</html>
